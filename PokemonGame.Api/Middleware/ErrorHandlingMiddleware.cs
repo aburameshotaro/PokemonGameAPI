@@ -1,4 +1,6 @@
-﻿namespace PokemonGame.Api.Middleware
+﻿using FluentValidation;
+
+namespace PokemonGame.Api.Middleware
 {
     public class ErrorHandlingMiddleware
     {
@@ -33,6 +35,21 @@
         {
             context.Response.ContentType =
                 "application/json";
+
+            if (exception is ValidationException validationException)
+            {
+                context.Response.StatusCode =
+                    StatusCodes.Status400BadRequest;
+
+                await context.Response.WriteAsJsonAsync(
+                    new
+                    {
+                        Errors = validationException.Errors
+                            .Select(x => x.ErrorMessage)
+                    });
+
+                return;
+            }
 
             context.Response.StatusCode =
                 exception switch
