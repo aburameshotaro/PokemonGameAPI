@@ -20,7 +20,7 @@ namespace PokemonGame.Application.Features.PokemonSpecies.Mappings
                 .ForMember(
                     dest => dest.Evolutions,
                     opt => opt.MapFrom(src =>
-                    src.EvolvesInto)
+                    src.EvolvesFrom)
                 );
         }
     }

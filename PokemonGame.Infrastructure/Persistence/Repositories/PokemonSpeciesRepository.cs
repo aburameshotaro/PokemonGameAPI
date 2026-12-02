@@ -27,8 +27,10 @@ namespace PokemonGame.Infrastructure.Persistence.Repositories
             return await _context.PokemonSpecies
                 .Include(x => x.Type1)
                 .Include(x => x.Type2)
-                .Include(x => x.EvolvesInto)
+                .Include(x => x.EvolvesFrom)
                     .ThenInclude(e => e.Item)
+                .Include(x => x.EvolvesFrom)
+                    .ThenInclude(e => e.ToPokemonSpecies)
                 .FirstOrDefaultAsync(x => x.Id == id);
         }
 

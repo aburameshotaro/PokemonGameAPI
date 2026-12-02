@@ -23,6 +23,6 @@ namespace PokemonGame.Application.Features.Evolutions.Mappings
                     dest => dest.Name,
                     opt => opt.MapFrom(src =>
                         src.ToPokemonSpecies.Name));
-                    }
+        }
     }
 }
