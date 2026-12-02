@@ -67,18 +67,7 @@ namespace PokemonGame.Application.Features.Trainers.Command.CreateTrainer
 
             var starterSpecies = await _speciesRepository.GetByIdAsync(command.StarterSpeciesId);
 
-            if (starterSpecies is null)
-            {
-                throw new InvalidOperationException(
-                    "Starter species not found.");
-            }
-            if(!starterSpecies.IsStarter)
-            {
-                throw new InvalidOperationException(
-                    "Selected species is not a valid starter.");
-            }
-
-            var starterMoves = await _attackRepository.GetMovesForLevelAsync(starterSpecies.Id, 5);
+            var starterMoves = await _attackRepository.GetMovesForLevelAsync(starterSpecies!.Id, 5);
 
             var pokemon = new Pokemon(starterSpecies, 5,
                 starterMoves.ElementAtOrDefault(0)
