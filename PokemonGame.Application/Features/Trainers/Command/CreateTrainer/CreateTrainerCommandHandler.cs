@@ -45,17 +45,6 @@ namespace PokemonGame.Application.Features.Trainers.Command.CreateTrainer
         {
             _logger.LogInformation("Creating trainer {Username}", command.Username);
 
-            if (await _trainerRepository.GetByUsernameAsync(command.Username) is not null)
-            {
-                throw new InvalidOperationException(
-                    "Username already exists.");
-            }
-            if (await _trainerRepository.ExistsByEmailAsync(command.Email))
-            {
-                throw new InvalidOperationException(
-                    "Email already exists.");
-            }
-
             var passwordHash = _passwordHasher.Hash(command.Password);
 
             var trainer = new Trainer(

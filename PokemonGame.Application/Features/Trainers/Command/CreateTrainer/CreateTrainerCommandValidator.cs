@@ -18,10 +18,14 @@ public sealed class CreateTrainerCommandValidator : AbstractValidator<CreateTrai
                 .NotEmpty()
                 .MaximumLength(20);
 
+            RuleFor(x => x.Username)
+                .MustAsync(async (username, ct) =>
+                (await trainerRepository.GetByUsernameAsync(username) is null))
+                .WithMessage("Username already in use.");
+
             RuleFor(x => x.Email)
                 .NotEmpty()
                 .EmailAddress();
-                
 
             RuleFor(x => x.Email)
                 .MustAsync(async (email, ct) =>
