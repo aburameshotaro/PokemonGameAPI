@@ -1,4 +1,6 @@
-﻿using PokemonGame.Application.Features.Evolutions.DTOs;
+﻿using PokemonGame.Application.Features.Attacks.DTOs;
+using PokemonGame.Application.Features.Evolutions.DTOs;
+using PokemonGame.Application.Features.LevelUpAttacks.DTOs;
 using PokemonGame.Application.Features.Types.DTOs;
 using System;
 using System.Collections.Generic;
@@ -37,5 +39,9 @@ namespace PokemonGame.Application.Features.PokemonSpecies.DTOs
         public PokemonTypeDto? Type2 { get; init; }
 
         public List<EvolutionDto> Evolutions { get; init; } = [];
+
+        public List<LevelUpAttackDto> LevelUpMoves { get; init; } = [];
+
+        public List<AttackDto> TmMoves { get; init; } = [];
     }
 }

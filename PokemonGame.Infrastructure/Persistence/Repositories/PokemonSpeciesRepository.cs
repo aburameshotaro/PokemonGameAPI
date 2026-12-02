@@ -31,6 +31,10 @@ namespace PokemonGame.Infrastructure.Persistence.Repositories
                     .ThenInclude(e => e.Item)
                 .Include(x => x.EvolvesFrom)
                     .ThenInclude(e => e.ToPokemonSpecies)
+                .Include(x => x.LevelUpAttacks)
+                    .ThenInclude(x => x.Attack)
+                .Include(x => x.TmAttacks)
+                    .ThenInclude(x => x.Attack)
                 .FirstOrDefaultAsync(x => x.Id == id);
         }
 

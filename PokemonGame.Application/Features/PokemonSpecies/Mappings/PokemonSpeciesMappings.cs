@@ -20,8 +20,13 @@ namespace PokemonGame.Application.Features.PokemonSpecies.Mappings
                 .ForMember(
                     dest => dest.Evolutions,
                     opt => opt.MapFrom(src =>
-                    src.EvolvesFrom)
-                );
+                    src.EvolvesFrom))
+                .ForMember(
+                    dest => dest.LevelUpMoves,
+                    opt => opt.MapFrom(src => src.LevelUpAttacks.OrderBy(x => x.Level)))
+                .ForMember(
+                    dest => dest.TmMoves,
+                    opt => opt.MapFrom(src => src.TmAttacks.OrderBy(x => x.AttackId)));
         }
     }
 }
