@@ -1,6 +1,23 @@
 # Pokemon Game API
 
+![.NET](https://img.shields.io/badge/.NET-9.0-purple)
+![Architecture](https://img.shields.io/badge/Architecture-Clean%20Architecture-blue)
+![CQRS](https://img.shields.io/badge/Pattern-CQRS-green)
+![Tests](https://img.shields.io/badge/Tests-xUnit-orange)
+
 A REST API inspired by classic Pokémon games, built using **Clean Architecture**, **CQRS**, **MediatR**, **Entity Framework Core**, and **ASP.NET Core**.
+
+## Project Highlights
+
+- Clean Architecture with strict dependency boundaries
+- CQRS using MediatR
+- Domain-Driven Design inspired entities
+- Repository and Unit of Work patterns
+- FluentValidation pipeline validation
+- Global error handling middleware
+- Structured logging with Serilog
+- Unit and Integration Testing
+- SQLite In-Memory integration tests
 
 ## Features
 
@@ -109,6 +126,24 @@ The Domain layer remains independent from infrastructure concerns and contains a
 - SQLite In-Memory (Integration Testing)
 
 ## CQRS Example
+
+```text
+HTTP Request
+      ↓
+Controller
+      ↓
+MediatR
+      ↓
+Command / Query
+      ↓
+Handler
+      ↓
+Domain
+      ↓
+Repository
+      ↓
+Database
+```
 
 ### Command
 
@@ -266,19 +301,43 @@ Swagger UI:
 https://localhost:<port>/swagger
 ```
 
-## Future Improvements
+## Project Roadmap
+
+### Completed
+
+- Clean Architecture
+- CQRS with MediatR
+- Repositories
+- Entity Framework Core
+- Database Seeders
+- Unit Tests
+- Integration Tests
+- Error Handling Middleware
+- FluentValidation
+
+### Planned
 
 - JWT Authentication
-- Battle System
-- Items and Healing
+- Refresh Tokens
+- Battle Engine
+- Type Damage Calculator
+- Wild Pokemon Encounters
+- Inventory System
 - NPC Trainers
-- Wild Pokémon Encounters
-- Experience and Level-Up
-- Evolution Mechanics
-- Pokémon Storage System
-- Trading System
 - Gym Leaders
+- Trading System
 - Multiplayer Battles
+
+## Future Improvements
+
+- GitHub Actions CI/CD
+- Code Coverage Reporting
+- Docker Support
+- API Versioning
+- Redis Caching
+- OpenTelemetry Tracing
+- Health Checks
+- Rate Limiting
 
 ## Project Goals
 
