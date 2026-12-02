@@ -16,6 +16,12 @@ namespace PokemonGame.Application.Features.PokemonSpecies.Mappings
         public PokemonSpeciesMappings()
         {
             CreateMap<Domain.Entities.PokemonSpecies, PokemonSpeciesDto>();
+            CreateMap<Domain.Entities.PokemonSpecies, PokemonSpeciesDetailsDto>()
+                .ForMember(
+                    dest => dest.Evolutions,
+                    opt => opt.MapFrom(src =>
+                    src.EvolvesInto)
+                );
         }
     }
 }

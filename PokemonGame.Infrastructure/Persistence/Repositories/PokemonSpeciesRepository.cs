@@ -22,6 +22,16 @@ namespace PokemonGame.Infrastructure.Persistence.Repositories
             return await _context.PokemonSpecies.FindAsync(id);
         }
 
+        public async Task<PokemonSpecies?> GetByIdDetailedAsync(int id)
+        {
+            return await _context.PokemonSpecies
+                .Include(x => x.Type1)
+                .Include(x => x.Type2)
+                .Include(x => x.EvolvesInto)
+                    .ThenInclude(e => e.Item)
+                .FirstOrDefaultAsync(x => x.Id == id);
+        }
+
         public async Task<PokemonSpecies?> GetByNameAsync(string name)
         {
             return await _context.PokemonSpecies.FirstOrDefaultAsync(p => p.Name == name);
@@ -30,6 +40,13 @@ namespace PokemonGame.Infrastructure.Persistence.Repositories
         public async Task<List<PokemonSpecies>> GetAllAsync()
         {
             return await _context.PokemonSpecies.Include(p => p.Type1).Include(p => p.Type2).ToListAsync();
+        }
+
+        public IQueryable<PokemonSpecies> GetQueryable()
+        {
+            return _context.PokemonSpecies
+                .Include(x => x.Type1)
+                .Include(x => x.Type2);
         }
 
         public async Task<List<PokemonSpecies>> GetAllStartersAsync()

@@ -3,7 +3,6 @@ using PokemonGame.Application.Abstractions;
 using PokemonGame.Application.Features.Pokemons.DTOs;
 using PokemonGame.Application.Features.Pokemons.Queries.GetPokemonById;
 using PokemonGame.Application.Features.PokemonSpecies.DTOs;
-using PokemonGame.Application.Features.PokemonSpecies.Queries.GetAllPokemonSpecies;
 using PokemonGame.Application.Features.Types.DTOs;
 using PokemonGame.Domain.Interfaces;
 using System;
