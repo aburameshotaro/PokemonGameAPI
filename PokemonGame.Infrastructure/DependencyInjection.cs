@@ -1,8 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using PokemonGame.Application.Abstractions.Authentication;
 using PokemonGame.Domain.Interfaces;
 using PokemonGame.Domain.Interfaces.Security;
+using PokemonGame.Infrastructure.Authentication;
 using PokemonGame.Infrastructure.Persistence;
 using PokemonGame.Infrastructure.Persistence.Repositories;
 using PokemonGame.Infrastructure.Persistence.Security;
@@ -29,6 +31,8 @@ public static class DependencyInjection
         services.AddScoped<IPasswordHasher, PasswordHasher>();
 
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+
+        services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 
         services.AddSeeders();
         return services;
